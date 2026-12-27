@@ -32,7 +32,7 @@ input{width:100%;padding:11px;margin-bottom:8px;background:var(--card);border:1p
 <header><div class="wrap"><span class="brand"><img src="images/velvet_logo.png" alt="">Velvet Cream Co.</span><button id="open">Basket (<span id="count">0</span>)</button></div></header>
 <main class="wrap">
 <h1>Your skin deserves Velvet</h1>
-<p class="lead">Luxury whipped body creams made with natural butters and oils. Three scents, 250ml each.<br><strong>£20 each or any 2 for £35, plus £5 delivery.</strong></p>
+<p class="lead">Luxury whipped body creams made with natural butters and oils. Three scents, 250ml each.<br><strong>£20 each or any 2 for £35, plus £5 delivery.</strong><br>Dispatched 1 to 2 working days after you order.</p>
 <div class="grid" id="grid"></div>
 <section class="strip"><h3>Got a question? Come and say hello</h3><p>See our creams being made on TikTok, and send us a DM to ask us anything.</p><a class="btn" href="https://www.tiktok.com/@velvetcreamco" target="_blank" rel="noopener">Message us on TikTok</a></section>
 </main>
@@ -48,7 +48,7 @@ const n=cart.reduce((a,b)=>a+b),goods=Math.floor(n/2)*PAIR+(n%2)*PRICE,total=mon
 let h;
 if(step==='done')h='<h2>Demo order complete</h2><p>No payment was taken and nothing was sent.</p>';
 else if(step==='pay')h=`<h2>Checkout</h2><p>Demo only, so please don’t enter real details.</p><form id="f"><input required placeholder="Full name" aria-label="Full name"><input required type="email" placeholder="Email" aria-label="Email"><input required placeholder="Delivery address" aria-label="Delivery address"><input required placeholder="Postcode" aria-label="Postcode"><button>Place demo order, ${total}</button></form>`;
-else h='<h2>Your basket</h2>'+(n?cart.map((q,i)=>q?`<div class="item"><span>${P[i][0]}</span><span class="q"><button class="plain" data-q="${i},-1" aria-label="Remove one">−</button> ${q} <button class="plain" data-q="${i},1" aria-label="Add one">+</button></span></div>`:'').join('')+`<p>Creams ${money(goods)}${n>1?' (2 for £35 applied)':''}<br>Delivery ${money(POST)}<br><strong>Total ${total}</strong></p><button data-go="pay">Go to checkout</button>`:'<p>Your basket is empty. Add a cream to get started.</p>');
+else h='<h2>Your basket</h2>'+(n?cart.map((q,i)=>q?`<div class="item"><span>${P[i][0]}</span><span class="q"><button class="plain" data-q="${i},-1" aria-label="Remove one">−</button> ${q} <button class="plain" data-q="${i},1" aria-label="Add one">+</button></span></div>`:'').join('')+`<p>Creams ${money(goods)}${n>1?' (2 for £35 applied)':''}<br>Delivery ${money(POST)}<br><strong>Total ${total}</strong><br>Dispatched 1 to 2 working days after you order.</p><button data-go="pay">Go to checkout</button>`:'<p>Your basket is empty. Add a cream to get started.</p>');
 d.innerHTML=h+' <button class="plain" data-close>Close</button>';
 }
 function show(){draw();if(!d.open)d.showModal()}
