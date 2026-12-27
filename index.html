@@ -1,6 +1,6 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <title>Velvet Cream Co. body creams</title>
-<meta name="claude:search" content="A small online shop for Velvet Cream Co. body creams in vanilla, cocoa and mango. Shoppers browse the three jars, add them to a basket and try a demo checkout. Plain neutral layout with gold lid artwork.">
+<meta name="claude:search" content="A small online shop for Velvet Cream Co. body creams in vanilla, cocoa and mango. Shoppers browse the three jars, add them to a basket and send an order request. Plain neutral layout with gold lid artwork.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -35,20 +35,22 @@ input{width:100%;padding:11px;margin-bottom:8px;background:var(--card);border:1p
 <p class="lead">Luxury whipped body creams made with natural butters and oils. Three scents, 250ml each.</p>
 <div class="offer"><strong>Any 2 for £35</strong><span>£20 each, plus £5 delivery.<br>Dispatched 1 to 2 working days after you order.</span></div>
 <div class="grid" id="grid"></div>
-<section class="strip"><h3>Got a question? Come and say hello</h3><p>See our creams being made on TikTok, and send us a DM to ask us anything.</p><a class="btn" href="https://www.tiktok.com/@velvetcreamco" target="_blank" rel="noopener">Message us on TikTok</a></section>
+<section class="strip"><h3>Got a question? Come and say hello</h3><p>See our creams being made on TikTok, and send us a DM to ask us anything.</p><a class="btn" href="https://www.tiktok.com/@velvetcreamco" target="_blank" rel="noopener">Message us on TikTok</a><p style="margin:16px auto 0">Or email <a href="mailto:velvetcreamco@gmail.com">velvetcreamco@gmail.com</a></p></section>
 </main>
 <footer style="text-align:center;padding:0 20px 32px;color:var(--mute)">Website by <a href="https://bescode.netlify.app/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:none;color:var(--ink)"><span style="color:#7c6af2">Bes</span>code</a></footer>
+<form name="order" data-netlify="true" netlify-honeypot="company" hidden><input name="name"><input name="email" type="email"><input name="phone"><input name="address"><input name="postcode"><input name="order"><input name="total"><input name="company"></form>
 <dialog id="d" aria-label="Basket"></dialog>
 <script>
 const P=["Vanilla","Cocoa","Mango"].map(n=>[`Velvet ${n} Cream`,n.toLowerCase()]);
-const PRICE=20,PAIR=35,POST=5,cart=[0,0,0],d=document.getElementById('d'),money=n=>'£'+n.toFixed(2);
+const MAIL='velvetcreamco@gmail.com',PRICE=20,PAIR=35,POST=5,cart=[0,0,0],d=document.getElementById('d'),money=n=>'£'+n.toFixed(2);
 let step='basket';
 grid.innerHTML=P.map(([name,k],i)=>`<article><div class="shot"><img src="images/velvet_${k}_cream.jpg" alt="${name}"></div><h2>${name}</h2><p>Indulge your skin in rich, velvety hydration with the decadent aroma of ${k}.</p><details><summary>Ingredients</summary><p>Shea butter, cocoa butter, mango butter, jojoba oil, sweet almond oil, vitamin E oil, ${k==='cocoa'?'chocolate':k} fragrance oil.</p><p>Contains sweet almond oil (tree nut).</p></details><div class="row"><strong>${money(PRICE)}</strong><button data-add="${i}">Add to basket</button></div></article>`).join('');
 function draw(){
 const n=cart.reduce((a,b)=>a+b),goods=Math.floor(n/2)*PAIR+(n%2)*PRICE,total=money(goods+POST);count.textContent=n;
 let h;
-if(step==='done')h='<h2>Demo order complete</h2><p>No payment was taken and nothing was sent.</p>';
-else if(step==='pay')h=`<h2>Checkout</h2><p>Demo only, so please don’t enter real details.</p><form id="f"><input required placeholder="Full name" aria-label="Full name"><input required type="email" placeholder="Email" aria-label="Email"><input required placeholder="Delivery address" aria-label="Delivery address"><input required placeholder="Postcode" aria-label="Postcode"><button>Place demo order, ${total}</button></form>`;
+if(step==='done')h='<h2>Order request sent</h2><p>Thank you. Nothing has been charged. We’ll contact you to arrange payment, and your order is confirmed once you’ve paid.</p>';
+else if(step==='pay'){const items=cart.map((q,i)=>q?`${q} x ${P[i][0]}`:'').filter(Boolean).join(', ');
+h=`<h2>Your details</h2><p>Total ${total}, including delivery. You pay nothing now; we’ll contact you to arrange payment.</p><form id="f" name="order"><input type="hidden" name="form-name" value="order"><input type="hidden" name="order" value="${items}"><input type="hidden" name="total" value="${total}"><p hidden><input name="company" tabindex="-1" autocomplete="off"></p><input name="name" required autocomplete="name" placeholder="Full name" aria-label="Full name"><input name="email" required type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input name="phone" type="tel" autocomplete="tel" placeholder="Phone (optional)" aria-label="Phone (optional)"><input name="address" required autocomplete="street-address" placeholder="Delivery address" aria-label="Delivery address"><input name="postcode" required autocomplete="postal-code" placeholder="Postcode" aria-label="Postcode"><details><summary>How we use your details</summary><p>Velvet Cream Co. uses them only to handle and post your order and to reply to you. The form is processed by Netlify, our website host. We keep order details only as long as we need them for orders and our records. To see or delete yours, email ${MAIL}.</p></details><p id="err" role="alert"></p><button>Send order request</button></form>`}
 else h='<h2>Your basket</h2>'+(n?cart.map((q,i)=>q?`<div class="item"><span>${P[i][0]}</span><span class="q"><button class="plain" data-q="${i},-1" aria-label="Remove one">−</button> ${q} <button class="plain" data-q="${i},1" aria-label="Add one">+</button></span></div>`:'').join('')+`<p>Creams ${money(goods)}${n>1?' (2 for £35 applied)':''}<br>Delivery ${money(POST)}<br><strong>Total ${total}</strong><br>Dispatched 1 to 2 working days after you order.</p><button data-go="pay">Go to checkout</button>`:'<p>Your basket is empty. Add a cream to get started.</p>');
 d.innerHTML=h+' <button class="plain" data-close>Close</button>';
 }
@@ -59,6 +61,8 @@ if(s.add){cart[s.add]++;step='basket';show()}
 if(s.q){const[i,v]=s.q.split(',');cart[i]=Math.max(0,cart[i]+ +v);draw()}
 if(s.go){step=s.go;draw()}
 if('close' in s)d.close()});
-d.addEventListener('submit',e=>{e.preventDefault();cart.fill(0);step='done';draw()});
+d.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type])'),err=f.querySelector('#err');b.disabled=true;err.textContent='';
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;cart.fill(0);step='done';draw()}
+catch{b.disabled=false;err.textContent=`Your order didn’t send. Please try again, or email ${MAIL}.`}});
 draw();
 </script></body></html>
